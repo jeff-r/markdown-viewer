@@ -10,7 +10,7 @@ A lightweight Sinatra web app for browsing and viewing markdown files in your br
 ## Setup
 
 ```sh
-cd ~/projects/ruby/pdf
+cd ~/projects/ruby/markdown-viewer
 bundle install
 ```
 
@@ -39,7 +39,7 @@ bundle exec ruby app.rb ~/notes 5000
 A zsh plugin is included for quick access. Add this to your `~/.zshrc`:
 
 ```zsh
-[[ -f ~/projects/ruby/pdf/mdv.plugin.zsh ]] && source ~/projects/ruby/pdf/mdv.plugin.zsh
+[[ -f ~/projects/ruby/markdown-viewer/mdv.plugin.zsh ]] && source ~/projects/ruby/markdown-viewer/mdv.plugin.zsh
 ```
 
 Then reload your shell and use:
