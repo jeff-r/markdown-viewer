@@ -1,5 +1,7 @@
 require "sinatra"
 require "redcarpet"
+require "rouge"
+require "rouge/plugins/redcarpet"
 require "pathname"
 
 DOC_ROOT = Pathname.new(ARGV[0] || ".").expand_path
@@ -13,7 +15,15 @@ set :port, PORT
 
 puts "Serving markdown files from: #{DOC_ROOT}"
 
-renderer = Redcarpet::Render::HTML.new(
+class HTMLWithRouge < Redcarpet::Render::HTML
+  include Rouge::Plugins::Redcarpet
+
+  def rouge_formatter(lexer)
+    Rouge::Formatters::HTMLInline.new(Rouge::Themes::Github.new)
+  end
+end
+
+renderer = HTMLWithRouge.new(
   hard_wrap: true,
   link_attributes: {target: "_blank"},
   with_toc_data: true
